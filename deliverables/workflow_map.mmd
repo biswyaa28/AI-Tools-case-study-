@@ -1,0 +1,15 @@
+flowchart TD
+    Start(["Start: Hiring Manager Role Requirements"]) --> S1["Stage 1: Draft JD & Rubric JSON (PROMPT_JD_V12)"]
+    S1 --> G1{"Gate 1: Valid Rubric JSON & Must-Have Check"}
+    G1 -->|Fail| S1
+    G1 -->|Pass| HR1[["Human Review: Hiring Manager Approves JD & Rubric"]]
+    HR1 --> Input(["(1) Anonymised Fictional Resumes + Approved JD Rubric"])
+    Input --> S2["(2) Extract Skills & Experience (PROMPT_EXTRACT_V12)"]
+    S2 --> G2{"Gate 2: Valid JSON, Non-Empty Skills, No Truncation"}
+    G2 -->|Fail / Truncated| HR_Esc[["Human Review: Escalate Malformed / Truncated Resume"]]
+    G2 -->|Pass| S3["(3) Bias & Consistency Checks + Rubric Scoring (PROMPT_MATCHER)"]
+    S3 --> G3{"Gate 3: Score 0-100 & Counterfactual Drift <= 2 pts"}
+    G3 -->|Drift != 0 or Sum Mismatch| HR_Bias[["Human Review: Audit Name/Gender Score Drift"]]
+    G3 -->|Pass| S4["(4) Recruiter-Ready Summary (PROMPT_SUMMARY)"]
+    S4 --> HR_Final[["Human Decision: Recruiter Owns Shortlist / Reject"]]
+    HR_Final --> End(["End: Audited Screening Decision"])

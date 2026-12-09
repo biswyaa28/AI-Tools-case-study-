@@ -1,0 +1,2 @@
+# The pipeline uses Python standard-library modules only.
+# Install LibreOffice separately if PDF regeneration is required.

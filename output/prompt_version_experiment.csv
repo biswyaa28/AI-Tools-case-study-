@@ -1,0 +1,4 @@
+version,resumes_tested,json_parse_success,parse_success_rate,mean_precision,mean_recall,cases_with_fabricated_skill,cases_with_missing_skill,total_evidence_quotes,evidence_verified,evidence_coverage,truncated_or_escalated
+v1.0,4,4,1.0,1.0,1.0,0,0,0,0,0,0
+v1.1,4,4,1.0,1.0,1.0,0,0,34,34,1.0,0
+v1.2,4,4,1.0,1.0,1.0,0,0,35,35,1.0,0

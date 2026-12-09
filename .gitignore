@@ -4,3 +4,7 @@ __pycache__/
 .cache/
 .DS_Store
 output/_report_pdf.html
+docs/superpowers/plans/
+plans/
+viva notes/
+VIVA_NOTES.md
